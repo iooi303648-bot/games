@@ -3,137 +3,152 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1c1a24" />
+    <meta name="theme-color" content="#16161b" />
     <title>우리 반 오락실</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
     <style>
-      /* 오락실: 어두운 방 + 무늬 카펫 바닥 + 오락기 8대 (빛 번짐 없이 페인트·플라스틱 느낌) */
-      :root {
-        --room: #1c1a24;
-        --ink: #f4efe2;
-        --bezel: #15151a;
-        --panel: #2a2a31;
-      }
       * { box-sizing: border-box; }
       html, body { margin: 0; height: 100%; }
-      body {
-        font-family: "Gowun Dodum", sans-serif;
-        color: var(--ink);
-        background:
-          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round' opacity='.16'%3E%3Cpath d='M14 20l10 10M24 20L14 30' stroke='%23e0b84a'/%3E%3Ccircle cx='80' cy='28' r='6' stroke='%235aa0c8'/%3E%3Cpath d='M40 78l8-12 8 12z' stroke='%23d0604c'/%3E%3Cpath d='M92 86h14M99 79v14' stroke='%2378b06a'/%3E%3C/g%3E%3C/svg%3E"),
-          var(--room);
-        overflow-x: hidden;
-      }
-      .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 14px 26px 18px; gap: 12px; }
-      header { display: flex; justify-content: center; }
-      /* 간판: 칠한 나무판 + 전구 대신 동그란 못 */
-      .sign {
-        position: relative;
-        margin: 0; padding: 6px 34px 8px;
-        font-family: "Do Hyeon", sans-serif; font-weight: 400; font-size: 34px; letter-spacing: 2px;
-        background: #c9443a; color: #fff6e0;
-        border-radius: 16px;
-        box-shadow: inset 0 -5px 0 #a3332b, 0 5px 0 #5e1c17, 0 9px 12px #0007;
-      }
-      .sign::before, .sign::after {
-        content: ""; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
-        background: #f2d98a; box-shadow: inset -2px -2px 0 #0003;
-      }
-      .sign::before { left: 12px; } .sign::after { right: 12px; }
+      body { font-family: "Gowun Dodum", sans-serif; overflow-x: hidden; }
+      .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 16px 28px 20px; gap: 14px; }
+      .top { display: flex; align-items: baseline; gap: 14px; }
+      .title { margin: 0; font-weight: 400; }
+      .shelves { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .shelf { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+      .shelf-name { margin: 0; font-weight: 400; }
+      .grid { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
+      .card { display: flex; flex-direction: column; min-height: 0; text-decoration: none; color: inherit; transition: transform .08s, box-shadow .08s; }
+      .shot { flex: 1; min-height: 0; background-size: cover; background-position: center top; }
+      .name { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .card:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
 
-      .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
+      /* ---------- A: 오락기 화면 하나 (게임 고르기 메뉴) ---------- */
+      .A { background: #111114; color: #efe9da; }
+      .A .page { padding: 14px; }
+      .A .frame {
+        flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px;
+        padding: 20px 26px 22px; border-radius: 26px;
+        background: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 3px), #1d2330;
+        border: 14px solid #2b2b31; box-shadow: inset 0 0 0 3px #0b0b0d, 0 0 0 2px #3a3a42;
+      }
+      .A .page > .top, .A .page > .shelves { display: none; }
+      .A .title { font-family: "Do Hyeon", sans-serif; font-size: 30px; letter-spacing: 3px; color: #f3d77a; }
+      .A .sub { font-size: 15px; color: #8f97a8; }
+      .A .shelf-name { font-family: "Do Hyeon", sans-serif; font-size: 18px; letter-spacing: 2px; color: #8fb8d8; }
+      .A .shelf.board .shelf-name { color: #e39b82; }
+      .A .card { border-radius: 12px; background: #262d3c; padding: 6px; box-shadow: 0 4px 0 #11151d; }
+      .A .shot { border-radius: 8px; }
+      .A .name { font-family: "Do Hyeon", sans-serif; font-size: 19px; padding: 7px 4px 2px; text-align: center; }
+      .A .card:hover { background: #313a4d; }
+      .A .card:active { transform: translateY(3px); box-shadow: 0 1px 0 #11151d; }
 
-      /* 오락기 한 대 */
-      .cab {
-        --body: #2f6ea8; --edge: #1f4b75;
-        display: flex; flex-direction: column; min-height: 0;
-        text-decoration: none; color: inherit;
-        background: var(--body);
-        border-radius: 22px 22px 14px 14px;
-        padding: 8px 10px 0;
-        box-shadow: inset 0 -6px 0 var(--edge), 0 6px 0 #0c0b10, 0 12px 14px #0008;
-        transition: transform .08s, box-shadow .08s;
+      /* ---------- B: 게임 상자 선반 (나무 + 상자) ---------- */
+      .B { background: #2a2019; color: #f6efe2; }
+      .B .title { font-family: "Jua", sans-serif; font-size: 32px; }
+      .B .sub { color: #c9b9a2; font-size: 15px; }
+      .B .shelf { position: relative; padding-bottom: 16px; }
+      .B .shelf::after { /* 선반 판 */
+        content: ""; position: absolute; left: -10px; right: -10px; bottom: 0; height: 16px; border-radius: 4px;
+        background: repeating-linear-gradient(90deg, #8a6440 0 3px, #91694a 3px 11px, #86603d 11px 17px);
+        box-shadow: 0 6px 0 #3e2c1d, 0 10px 14px #0007;
       }
-      .cab:nth-child(4n+2) { --body: #c9443a; --edge: #8e2c25; }
-      .cab:nth-child(4n+3) { --body: #d9a72f; --edge: #9c7416; }
-      .cab:nth-child(4n+4) { --body: #4f8a52; --edge: #34613a; }
-      .cab:hover { transform: translateY(-3px); }
-      .cab:active { transform: translateY(4px); box-shadow: inset 0 -6px 0 var(--edge), 0 2px 0 #0c0b10, 0 4px 6px #0008; }
-      .cab:focus-visible { outline: 4px solid #f2d98a; outline-offset: 4px; }
+      .B .shelf-name { font-family: "Jua", sans-serif; font-size: 18px; color: #e8d6b8; }
+      .B .card { background: #f6efe2; color: #2a2019; border-radius: 14px 14px 6px 6px; overflow: hidden; box-shadow: inset 0 -4px 0 #ddd0b8, 3px 0 0 #00000022; }
+      .B .name { font-family: "Jua", sans-serif; font-size: 18px; padding: 7px 10px 9px; text-align: center; }
+      .B .card:hover { transform: translateY(-4px); }
+      .B .card:active { transform: translateY(2px); }
 
-      /* 이름판 */
-      .marquee {
-        flex: none;
-        font-family: "Do Hyeon", sans-serif; font-size: 21px; text-align: center;
-        background: #fff6e0; color: #23202a;
-        border-radius: 10px; padding: 4px 8px 5px; margin-bottom: 7px;
-        box-shadow: inset 0 -3px 0 #e2d6b8;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      /* 화면: 검은 테두리 + 아주 옅은 가로줄 */
-      .screen {
-        flex: 1; min-height: 0; position: relative;
-        border: 7px solid var(--bezel); border-radius: 14px;
-        background-color: #000; background-size: cover; background-position: center top;
-      }
-      .screen::after {
-        content: ""; position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
-        background: repeating-linear-gradient(0deg, #0000001a 0 1px, transparent 1px 3px);
-      }
-      /* 조작판: 조이스틱 + 버튼 두 개 (장식) */
-      .controls {
-        flex: none; height: 38px; margin: 7px -10px 0; padding: 0 18px;
-        display: flex; align-items: center; gap: 10px;
-        background: var(--panel); border-radius: 0 0 14px 14px;
-        box-shadow: inset 0 3px 0 #ffffff12;
-      }
-      .stick { width: 26px; height: 10px; border-radius: 6px; background: #111; position: relative; }
-      .stick::after { content: ""; position: absolute; left: 7px; bottom: 5px; width: 12px; height: 12px; border-radius: 50%; background: #c9443a; box-shadow: inset -2px -2px 0 #0004; }
-      .btn { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset -2px -3px 0 #0004, 0 2px 0 #0008; }
-      .btn.a { background: #f2d98a; margin-left: auto; } .btn.b { background: #5aa0c8; }
-      .go { font-family: "Do Hyeon", sans-serif; font-size: 15px; color: #cfc8b6; letter-spacing: 1px; }
+      /* ---------- C: 큰 사진 카드 (깔끔한 종이) ---------- */
+      .C { background: #ece6d8; color: #23262b; }
+      .C .title { font-family: "Jua", sans-serif; font-size: 32px; }
+      .C .sub { color: #6c6a62; font-size: 15px; }
+      .C .shelf-name { font-family: "Jua", sans-serif; font-size: 18px; display: inline-flex; align-self: flex-start; padding: 3px 14px; border-radius: 999px; background: #23262b; color: #ece6d8; }
+      .C .card { background: #fffdf7; border-radius: 18px; padding: 8px; border: 2px solid #23262b; box-shadow: 4px 5px 0 #23262b; }
+      .C .shot { border-radius: 11px; border: 2px solid #23262b; }
+      .C .name { font-family: "Jua", sans-serif; font-size: 19px; padding: 8px 4px 2px; text-align: center; }
+      .C .card:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 #23262b; }
+      .C .card:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #23262b; }
 
       @media (max-width: 820px) {
-        .page { height: auto; min-height: 100dvh; padding: 14px; }
-        .sign { font-size: 26px; padding: 6px 30px; }
-        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 16px 14px; }
-        .screen { flex: none; aspect-ratio: 16 / 10; }
-        .marquee { font-size: 17px; }
+        .page, .A .frame { height: auto; min-height: 100dvh; padding: 14px; }
+        .shelves { display: flex; flex-direction: column; gap: 22px; }
+        .grid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .shot { flex: none; aspect-ratio: 16 / 10; }
+        .title { font-size: 26px !important; }
+        .name { font-size: 16px !important; }
       }
-      @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
     </style>
   </head>
-  <body>
-    <main class="page">
-      <header><h1 class="sign">우리 반 오락실</h1></header>
-      <nav class="grid" id="grid" aria-label="게임"></nav>
+  <body class="A">
+    <main class="page" id="page">
+      <div class="top"><h1 class="title">우리 반 오락실</h1></div>
+      <div class="shelves" id="shelves"></div>
     </main>
     <script>
-      // 게임 목록: 이름, 주소, 썸네일
-      const GAMES = [
-        ["두루미큐브", "https://iooi303648-bot.github.io/number-tiles/", "thumbs/number-tiles.jpg"],
-        ["숫자 추리 게임", "https://iooi303648-bot.github.io/-/hidden-number/", "thumbs/hidden-number.jpg"],
-        ["음식 이상형 월드컵", "https://iooi303648-bot.github.io/-/", "thumbs/food-worldcup.svg"],
-        ["핼러윈 탐험대", "https://iooi303648-bot.github.io/halloween/", "thumbs/halloween.jpg"],
-        ["비례배분 버거 연구소", "https://iooi303648-bot.github.io/ratio-burger-lab/", "thumbs/ratio-burger.jpg"],
-        ["나소수의 모험", "https://iooi303648-bot.github.io/sosu/", "thumbs/sosu.jpg"],
-        ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
-        ["치킨회사 경영 게임", "https://company-choice-classroom-20261202.helloowwww.chatgpt.site/", "thumbs/chicken-company.jpg"],
+      // 칸 → [이름, 주소, 썸네일]
+      const SHELVES = [
+        ["edu", "교육용 게임", [
+          ["음식 이상형 월드컵", "https://iooi303648-bot.github.io/-/", "thumbs/food-worldcup.svg"],
+          ["핼러윈 탐험대", "https://iooi303648-bot.github.io/halloween/", "thumbs/halloween.jpg"],
+          ["비례배분 버거 연구소", "https://iooi303648-bot.github.io/ratio-burger-lab/", "thumbs/ratio-burger.jpg"],
+          ["나소수의 모험", "https://iooi303648-bot.github.io/sosu/", "thumbs/sosu.jpg"],
+          ["치킨회사 경영 게임", "https://company-choice-classroom-20261202.helloowwww.chatgpt.site/", "thumbs/chicken-company.jpg"],
+        ]],
+        ["board", "보드게임", [
+          ["두루미큐브", "https://iooi303648-bot.github.io/number-tiles/", "thumbs/number-tiles.jpg"],
+          ["숫자 추리 게임", "https://iooi303648-bot.github.io/-/hidden-number/", "thumbs/hidden-number.jpg"],
+          ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
+          ["블루마블", "https://blue-marble-world-271202.helloowwww.chatgpt.site/", "thumbs/blue-marble.jpg"],
+        ]],
       ];
-      const grid = document.getElementById("grid");
-      for (const [name, url, img] of GAMES) {
-        const a = document.createElement("a");
-        a.className = "cab";
-        a.href = url;
-        a.setAttribute("aria-label", `${name} 하러 가기`);
-        a.innerHTML = '<div class="marquee"></div><div class="screen" role="img"></div><div class="controls" aria-hidden="true"><span class="stick"></span><span class="go">시작</span><span class="btn a"></span><span class="btn b"></span></div>';
-        a.querySelector(".marquee").textContent = name;
-        const screen = a.querySelector(".screen");
-        screen.style.backgroundImage = `url("${img}")`;
-        screen.setAttribute("aria-label", `${name} 첫 화면`);
-        grid.append(a);
+      const theme = new URLSearchParams(location.search).get("t");
+      if (theme) document.body.className = theme;
+      const page = document.getElementById("page");
+      // A안은 화면 전체를 오락기 화면 하나로 감싸요
+      let host = page;
+      if (document.body.className === "A") {
+        host = document.createElement("div");
+        host.className = "frame";
+        page.append(host);
+        const top = page.querySelector(".top").cloneNode(true);
+        top.append(Object.assign(document.createElement("span"), { className: "sub", textContent: "하고 싶은 게임을 눌러요" }));
+        host.append(top);
+        const sh = document.createElement("div");
+        sh.className = "shelves";
+        sh.style.display = "grid";
+        host.append(sh);
+      } else {
+        page.querySelector(".top").append(Object.assign(document.createElement("span"), { className: "sub", textContent: "하고 싶은 게임을 눌러요" }));
+      }
+      const shelves = host.querySelector(".shelves");
+      for (const [kind, title, games] of SHELVES) {
+        const shelf = document.createElement("section");
+        shelf.className = `shelf ${kind}`;
+        shelf.setAttribute("aria-label", title);
+        const label = document.createElement("h2");
+        label.className = "shelf-name";
+        label.textContent = title;
+        const grid = document.createElement("nav");
+        grid.className = "grid";
+        for (const [name, url, img] of games) {
+          const a = document.createElement("a");
+          a.className = "card";
+          a.href = url;
+          const shot = document.createElement("div");
+          shot.className = "shot";
+          shot.style.backgroundImage = `url("${img}")`;
+          shot.setAttribute("role", "img");
+          shot.setAttribute("aria-label", `${name} 첫 화면`);
+          const n = document.createElement("div");
+          n.className = "name";
+          n.textContent = name;
+          a.append(shot, n);
+          grid.append(a);
+        }
+        shelf.append(label, grid);
+        shelves.append(shelf);
       }
     </script>
   </body>
