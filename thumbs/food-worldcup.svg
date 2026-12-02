@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <!-- 음식 이상형 월드컵: 직접 그린 두 접시 VS -->
+  <rect width="640" height="400" fill="#f4d9c4"/>
+  <rect y="290" width="640" height="110" fill="#c98f62"/>
+  <g>
+    <ellipse cx="170" cy="250" rx="120" ry="40" fill="#fbfbf7"/>
+    <ellipse cx="170" cy="244" rx="92" ry="26" fill="#ecebe4"/>
+    <!-- 떡볶이 -->
+    <g fill="#d7442f"><rect x="110" y="214" width="46" height="16" rx="8"/><rect x="150" y="204" width="46" height="16" rx="8"/><rect x="130" y="228" width="46" height="16" rx="8"/><rect x="180" y="222" width="46" height="16" rx="8"/></g>
+    <g fill="#f3b23a"><circle cx="128" cy="236" r="5"/><circle cx="206" cy="212" r="5"/></g>
+  </g>
+  <g>
+    <ellipse cx="470" cy="250" rx="120" ry="40" fill="#fbfbf7"/>
+    <ellipse cx="470" cy="244" rx="92" ry="26" fill="#ecebe4"/>
+    <!-- 피자 조각 -->
+    <path d="M410 238 L530 238 L470 150 Z" fill="#f2c25a"/>
+    <path d="M404 240 Q470 252 536 240 L530 232 Q470 244 410 232 Z" fill="#c9803a"/>
+    <g fill="#c8402f"><circle cx="458" cy="200" r="10"/><circle cx="488" cy="220" r="10"/><circle cx="452" cy="226" r="8"/></g>
+  </g>
+  <circle cx="320" cy="200" r="46" fill="#2f3a46"/>
+  <text x="320" y="216" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="40" fill="#fff">VS</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <!-- 해적게임: 직접 그린 배 그림 -->
+  <rect width="640" height="400" fill="#1f4e6e"/>
+  <rect y="250" width="640" height="150" fill="#173d57"/>
+  <circle cx="530" cy="80" r="34" fill="#f3e3b0"/>
+  <g fill="none" stroke="#5d8fb0" stroke-width="6" stroke-linecap="round">
+    <path d="M30 300 q30 -16 60 0 t60 0 t60 0"/>
+    <path d="M380 330 q30 -16 60 0 t60 0 t60 0"/>
+    <path d="M120 360 q30 -16 60 0 t60 0"/>
+  </g>
+  <!-- 배 -->
+  <path d="M170 250 L470 250 L430 310 L210 310 Z" fill="#8a5a36"/>
+  <path d="M170 250 L470 250 L462 262 L178 262 Z" fill="#a8744a"/>
+  <circle cx="250" cy="282" r="8" fill="#3b2615"/><circle cx="320" cy="282" r="8" fill="#3b2615"/><circle cx="390" cy="282" r="8" fill="#3b2615"/>
+  <rect x="314" y="90" width="12" height="162" fill="#5b3a22"/>
+  <path d="M326 104 Q404 150 326 214 Z" fill="#f2ead6"/>
+  <path d="M314 116 Q244 162 314 226 Z" fill="#e6dcc2"/>
+  <path d="M326 72 L380 84 L326 96 Z" fill="#2b2b2b"/>
+  <!-- 깃발 웃는 얼굴 (직접 그린 단순한 표시) -->
+  <circle cx="346" cy="84" r="6" fill="#f2ead6"/>
+  <!-- 물결 앞 -->
+  <path d="M0 312 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V400 H0 Z" fill="#245c80"/>
+</svg>
