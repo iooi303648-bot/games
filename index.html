@@ -1,156 +1,361 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#16161b" />
-    <title>우리 반 오락실</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
-    <style>
-      * { box-sizing: border-box; }
-      html, body { margin: 0; height: 100%; }
-      body { font-family: "Gowun Dodum", sans-serif; overflow-x: hidden; }
-      .page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 16px 28px 20px; gap: 14px; }
-      .top { display: flex; align-items: baseline; gap: 14px; }
-      .title { margin: 0; font-weight: 400; }
-      .shelves { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
-      .shelf { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-      .shelf-name { margin: 0; font-weight: 400; }
-      .grid { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; }
-      .card { display: flex; flex-direction: column; min-height: 0; text-decoration: none; color: inherit; transition: transform .08s, box-shadow .08s; }
-      .shot { flex: 1; min-height: 0; background-size: cover; background-position: center top; }
-      .name { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .card:focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
-
-      /* ---------- A: 오락기 화면 하나 (게임 고르기 메뉴) ---------- */
-      .A { background: #111114; color: #efe9da; }
-      .A .page { padding: 14px; }
-      .A .frame {
-        flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px;
-        padding: 20px 26px 22px; border-radius: 26px;
-        background: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 3px), #1d2330;
-        border: 14px solid #2b2b31; box-shadow: inset 0 0 0 3px #0b0b0d, 0 0 0 2px #3a3a42;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151020" />
+  <meta name="description" content="배우고, 놀고, 함께 즐기는 우리 반 오락실. 선생님이 만든 교육용 게임과 보드게임을 만나 보세요." />
+  <title>우리 반 오락실 · 오늘도 즐거운 한 판!</title>
+  <link rel="icon" href="assets/joystick.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme:dark; --bg:#151020; --text:#fff7ff; --muted:#bcb0cf; --mint:#a6f3d7; --purple:#bf9bff; --pink:#ffb0d4; --yellow:#ffdc82; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:24px; }
+    body { margin:0; background:radial-gradient(ellipse at 50% 0,#302044 0,transparent 55%),var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif; }
+    button,a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    button { font:inherit; cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+    button:focus-visible,a:focus-visible { outline:3px solid var(--mint); outline-offset:5px; }
+    img { display:block; max-width:100%; }
+    h1,h2,h3,h4,p { margin:0; }
+    h1,h2,h3,h4,.brand-name,.button,.filter { font-family:"Jua","Malgun Gothic",sans-serif; font-weight:400; }
+    [hidden] { display:none !important; }
+    .wrap { width:min(1280px,calc(100% - 80px)); margin-inline:auto; }
+    .skip { position:fixed; top:12px; left:12px; z-index:10; transform:translateY(-160%); padding:10px 20px; background:var(--mint); color:var(--bg); border-radius:8px; }
+    .skip:focus { transform:translateY(0); }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:104px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon { width:48px; height:48px; padding:8px; border:1px solid #53436c; border-radius:15px; background:#2b2140; box-shadow:0 4px 0 #0c0815; }
+    .brand-name { display:block; font-size:25px; line-height:1.2; }
+    .brand-small { display:block; margin-top:4px; font:12px/1.6 ui-monospace,monospace; letter-spacing:.18em; color:var(--purple); }
+    .top-note { display:flex; align-items:center; gap:10px; color:#dbcee9; font-size:14px; }
+    .coin { display:grid; place-items:center; width:27px; height:27px; border:2px solid #b8863d; border-radius:50%; color:#4e3617; background:var(--yellow); box-shadow:inset 0 0 0 2px #ffe8a4,2px 2px 0 #67492a; font-size:15px; }
+    .hero { position:relative; isolation:isolate; min-height:370px; display:grid; grid-template-columns:1fr 1fr; align-items:center; overflow:hidden; border:1px solid #51406a; border-radius:26px; background:#1a102c; box-shadow:0 8px 0 #0e0a18,0 0 35px #a478ff0c; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.3; background-image:radial-gradient(#997bb3 1px,transparent 1px); background-size:24px 24px; mask-image:linear-gradient(90deg,#000,transparent 60%); }
+    .hero-copy { position:relative; z-index:2; padding:34px 0 38px 46px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; color:var(--yellow); font:13px/1.6 ui-monospace,monospace; letter-spacing:.12em; }
+    .eyebrow::before { content:"✦"; font-size:20px; }
+    h1 { font-size:clamp(36px,4.6vw,60px); line-height:1.12; letter-spacing:-.035em; }
+    h1 .highlight { display:inline-block; margin-top:8px; color:var(--mint); text-shadow:0 3px 0 #377263,0 0 30px #a6f3d71c; }
+    .hero-description { margin-top:20px; font-size:16px; line-height:1.8; color:#cfc1df; word-break:keep-all; }
+    .hero-description strong { color:#f5e9ff; font-weight:600; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:25px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:48px; padding:10px 22px; border:1px solid transparent; border-radius:12px; font-size:18px; line-height:1.4; transition:transform .18s,background .18s,box-shadow .18s; }
+    .button-primary { background:var(--purple); color:#25153d; border-color:#d5bbff; box-shadow:0 5px 0 #634197; }
+    .button-primary:hover { background:#d0b5ff; transform:translateY(-2px); box-shadow:0 7px 0 #634197; }
+    .button-primary:active { transform:translateY(4px); box-shadow:0 1px 0 #634197; }
+    .button-secondary { background:#241832; border-color:#5c426e; color:#eee0ff; box-shadow:0 5px 0 #110a1c; }
+    .button-secondary:hover { background:#352347; transform:translateY(-2px); }
+    .button svg { width:20px; height:20px; }
+    .hero-art { position:relative; align-self:stretch; min-width:0; }
+    .hero-art img { width:100%; height:100%; object-fit:cover; object-position:center; mask-image:linear-gradient(90deg,transparent,#000 14%); }
+    .art-sticker { position:absolute; right:23px; top:25px; transform:rotate(8deg); padding:7px 14px; border:2px solid #281b3c; border-radius:9px; background:var(--pink); box-shadow:3px 4px 0 #0d0918; color:#46213d; font:700 12px/1.5 ui-monospace,monospace; letter-spacing:.06em; }
+    .marquee { display:flex; justify-content:center; align-items:center; gap:22px; padding:18px 8px 0; color:#9987b1; font:12px/1.5 ui-monospace,monospace; letter-spacing:.15em; }
+    .marquee span:nth-child(3) { color:#c8addf; }
+    .marquee b { font-weight:400; color:#c395e7; }
+    .lobby { margin-top:33px; }
+    .lobby-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+    .lobby-title { display:flex; align-items:center; gap:10px; }
+    .lobby-title h2 { font-size:28px; letter-spacing:-.025em; }
+    .pixel { width:24px; height:24px; fill:var(--purple); flex-shrink:0; }
+    .lobby-hint { color:var(--muted); font-size:14px; }
+    .filters { display:flex; align-items:center; gap:8px; padding-bottom:22px; border-bottom:1px solid #382b49; }
+    .filter { display:flex; align-items:center; justify-content:center; gap:9px; min-height:42px; padding:8px 17px; color:#c2b4d4; background:#241b33; border:1px solid #453353; border-radius:10px; font-size:17px; transition:color .18s,background .18s,border-color .18s; }
+    .filter:hover { background:#342444; border-color:#82619f; }
+    .filter[aria-pressed="true"] { color:#231436; background:var(--purple); border-color:#d2b4ff; box-shadow:0 3px 0 #5b3b80; }
+    .filter .count { display:grid; place-items:center; min-width:22px; height:22px; padding-inline:5px; border-radius:6px; font:12px/1 ui-monospace,monospace; background:#ffffff12; }
+    .filter[aria-pressed="true"] .count { background:#24123420; }
+    .result-count { margin-left:auto; color:#aa98be; font-size:13px; white-space:nowrap; }
+    .shelf { margin-top:25px; }
+    .shelf-heading { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .shelf-title { font-size:21px; color:var(--mint); }
+    .board .shelf-title { color:var(--pink); }
+    .shelf-subtitle { color:#ad9cbd; font-size:13px; }
+    .shelf-line { height:1px; flex:1; background:linear-gradient(90deg,#4b3a5f,transparent); margin-left:6px; }
+    .grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
+    .card { --accent:var(--purple); display:flex; flex-direction:column; min-width:0; padding:7px; position:relative; border:1px solid #493558; border-radius:16px; background:linear-gradient(150deg,#2c203c,#231a31); box-shadow:0 5px 0 #0c0913; transition:transform .2s,border-color .2s,box-shadow .2s; }
+    .card:hover { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 11px 0 #0c0913,0 0 25px color-mix(in srgb,var(--accent) 12%,transparent); }
+    .card:active { transform:translateY(2px); box-shadow:0 3px 0 #0c0913; }
+    .card-art { position:relative; aspect-ratio:16/10; overflow:hidden; display:grid; place-items:center; border:1px solid #100b1b; border-radius:10px; background:#161121; }
+    .card-art::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#130d2a55,transparent 55%); }
+    .card-art img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:center top; transition:transform .3s; }
+    .card:hover .card-art img { transform:scale(1.045); }
+    .fallback-icon { display:none; font-size:48px; }
+    .image-missing .fallback-icon { display:block; }
+    .image-missing img { display:none; }
+    .game-sticker { position:absolute; z-index:1; bottom:7px; right:7px; width:33px; height:33px; display:grid; place-items:center; background:var(--accent); border:2px solid #261a35; border-radius:10px; box-shadow:2px 3px 0 #10081b80; font-size:19px; transform:rotate(7deg); }
+    .card-body { padding:13px 8px 5px; display:flex; flex-direction:column; flex:1; }
+    .game-name { color:#fbf1ff; font-size:19px; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere; }
+    .card-description { margin-top:6px; margin-bottom:14px; color:#c0afcf; font-size:14px; line-height:1.6; word-break:keep-all; }
+    .card-bottom { margin-top:auto; padding-top:10px; display:flex; align-items:center; justify-content:space-between; gap:5px; border-top:1px solid #463351; }
+    .game-kind { color:#ad9cbd; font-size:12px; }
+    .play { display:flex; align-items:center; gap:5px; color:var(--accent); font:12px/1.5 ui-monospace,monospace; letter-spacing:.09em; }
+    .play svg { width:12px; height:12px; fill:currentColor; }
+    .bottom-note { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:34px; padding:17px; background:#241a3166; border:1px dashed #4e3a61; border-radius:13px; color:#beacd1; font-size:14px; text-align:center; word-break:keep-all; }
+    .bottom-note span { color:var(--yellow); }
+    footer { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:26px 32px; color:#a695b4; font-size:12px; }
+    .footer-message { display:flex; align-items:center; gap:7px; }
+    .footer-message span { color:var(--pink); }
+    .footer-credit { font-family:ui-monospace,monospace; letter-spacing:.1em; color:#a58dbd; }
+    dialog { width:min(440px,calc(100% - 32px)); padding:30px; border:2px solid #9170bc; border-radius:23px; background:#251931; color:var(--text); text-align:center; box-shadow:0 10px 0 #100a19,0 0 60px #b695ff22; }
+    dialog::backdrop { background:#0b0714d9; backdrop-filter:blur(5px); }
+    .dialog-close { position:absolute; right:12px; top:12px; display:grid; place-items:center; width:38px; height:38px; border:1px solid #674b7d; border-radius:10px; color:#eee1fc; background:#352340; font-size:24px; line-height:1; }
+    .dialog-label { margin-bottom:16px; color:var(--yellow); font:13px/1.5 ui-monospace,monospace; letter-spacing:.12em; }
+    .dialog-icon { font-size:55px; line-height:1.2; margin-block:14px; }
+    dialog h2 { font-size:29px; line-height:1.35; word-break:keep-all; }
+    .dialog-description { margin:14px 0 24px; color:#d0bdde; font-size:16px; }
+    .dialog-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; padding-bottom:6px; }
+    .dialog-actions .button { font-size:17px; padding-inline:16px; }
+    .noscript { margin-top:24px; padding:18px; border:1px solid #654b7c; border-radius:14px; background:#241a31; }
+    @media (min-width:1500px) { .hero { min-height:400px; } .hero-copy { padding-left:52px; } }
+    @media (max-width:1100px) {
+      .wrap { width:calc(100% - 48px); } .hero-copy { padding:32px 0 36px 32px; }
+      .hero { min-height:350px; grid-template-columns:1.05fr 1fr; } h1 { font-size:47px; }
+      .hero-actions { gap:10px; } .hero-actions .button { padding-inline:16px; font-size:17px; }
+      .grid { gap:14px; } .game-name { font-size:18px; } .card-body { padding-inline:5px; }
+    }
+    @media (max-width:900px) {
+      .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } h1 { font-size:39px; }
+      .hero-copy { padding-left:27px; } .hero-description br { display:none; }
+      .hero-actions { gap:12px; } .hero-actions .button { padding-inline:13px; font-size:16px; }
+      .hero-art img { object-position:48% center; } .art-sticker { top:15px; right:15px; font-size:11px; }
+      .game-name { font-size:20px; }
+    }
+    @media (max-width:640px) {
+      .wrap { width:calc(100% - 32px); } .topbar { min-height:88px; gap:10px; }
+      .brand { gap:9px; } .brand-icon { width:42px; height:42px; border-radius:13px; }
+      .brand-name { font-size:22px; } .brand-small { font-size:10px; letter-spacing:.12em; }
+      .top-note .note-text { display:none; } .coin { width:26px; height:26px; }
+      .hero { display:flex; flex-direction:column; align-items:stretch; border-radius:20px; }
+      .hero-copy { padding:27px 24px 0; text-align:center; }
+      .eyebrow { margin-bottom:13px; font-size:12px; } h1 { font-size:43px; }
+      .hero-description { margin-top:15px; } .hero-description br { display:initial; }
+      .hero-actions { justify-content:center; margin-top:21px; }
+      .hero-actions .button { font-size:17px; padding-inline:18px; min-height:46px; }
+      .hero-art { width:100%; height:238px; margin-top:7px; }
+      .hero-art img { object-fit:contain; mask-image:linear-gradient(0deg,#000 80%,transparent); }
+      .art-sticker { top:25px; right:20px; font-size:10px; }
+      .marquee { gap:12px; padding-top:17px; font-size:10px; letter-spacing:.08em; }
+      .lobby { margin-top:27px; } .lobby-heading { margin-bottom:15px; }
+      .lobby-title h2 { font-size:25px; } .lobby-hint { display:none; }
+      .filters { gap:7px; padding-bottom:18px; flex-wrap:wrap; }
+      .filter { gap:7px; padding:8px 12px; font-size:16px; min-height:42px; flex:1; white-space:nowrap; }
+      .filter .count { height:20px; min-width:20px; }
+      .result-count { width:100%; margin:4px 0 -4px; font-size:13px; text-align:right; }
+      .shelf { margin-top:21px; } .shelf-heading { gap:8px; margin-bottom:12px; }
+      .shelf-title { font-size:20px; } .shelf-subtitle { font-size:12px; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px; }
+      .card { padding:5px; border-radius:13px; } .card-art { border-radius:8px; }
+      .game-sticker { width:27px; height:27px; font-size:16px; border-radius:8px; right:5px; bottom:5px; }
+      .card-body { padding:11px 6px 5px; } .game-name { font-size:18px; }
+      .card-description { margin-top:5px; margin-bottom:11px; }
+      .card-bottom { padding-top:8px; } .game-kind,.play { font-size:11px; }
+      .bottom-note { margin-top:26px; padding:14px 12px; font-size:14px; gap:7px; }
+      footer { flex-direction:column; gap:7px; padding-block:22px 26px; }
+    }
+    @media (max-width:360px) {
+      h1 { font-size:36px; } .hero-copy { padding-inline:15px; }
+      .hero-actions .button { padding-inline:13px; font-size:16px; } .hero-art { height:215px; }
+      .filter { padding-inline:9px; gap:5px; font-size:15px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#games">게임 목록으로 건너뛰기</a>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="우리 반 오락실 처음으로">
+      <img class="brand-icon" src="assets/joystick.svg" alt="" width="48" height="48" />
+      <span><span class="brand-name">우리 반 오락실</span><span class="brand-small">CLASSROOM ARCADE</span></span>
+    </a>
+    <div class="top-note"><span class="coin" aria-hidden="true">★</span><span class="note-text">동전 없이, 재미는 가득!</span></div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME, PLAYER!</p>
+        <h1 id="welcome-title">오늘은 어떤<br /><span class="highlight">게임을 해볼까?</span></h1>
+        <p class="hero-description">배우는 재미도, 함께 노는 즐거움도 한곳에.<br />선생님이 만든 <strong><span id="total-games">10</span>개의 게임</strong>이 기다리고 있어요!</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 5h10l4 13a2 2 0 0 1-3 2l-4-3h-4l-4 3a2 2 0 0 1-3-2L7 5Z"/><path d="M8 8v6m-3-3h6m5-1h.01m2 3h.01" stroke-linecap="round"/></svg>게임 둘러보기</a>
+          <button class="button button-secondary" type="button" id="random-game"><span aria-hidden="true">🎲</span>뭐 할까? 게임 뽑기</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/arcade-friends.jpg" alt="보라색 오락기에서 함께 게임을 즐기는 토끼와 병아리" width="1050" height="700" fetchpriority="high" />
+        <span class="art-sticker" aria-hidden="true">LET'S PLAY! ★</span>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true"><span>INSERT FUN</span><b>✦</b><span>PRESS START</span><b>✦</b><span>HAVE A GOOD GAME</span></div>
+    <section class="lobby" id="games" aria-labelledby="games-title">
+      <div class="lobby-heading">
+        <div class="lobby-title"><svg class="pixel" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h3v3h6V2h3v3h3v3h3v10h-3v4h-6v-4H9v4H3v-4H0V8h3V5h3V2Zm0 7v4h3V9H6Zm9 0v4h3V9h-3Z"/></svg><h2 id="games-title">마음에 드는 게임을 골라요</h2></div>
+        <p class="lobby-hint">카드를 누르면 게임 시작!</p>
+      </div>
+      <nav class="filters" aria-label="게임 종류 선택">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true" aria-controls="shelves">전체 게임 <span class="count" data-count="all">10</span></button>
+        <button class="filter" type="button" data-filter="edu" aria-pressed="false" aria-controls="shelves">교육용 <span class="count" data-count="edu">5</span></button>
+        <button class="filter" type="button" data-filter="board" aria-pressed="false" aria-controls="shelves">보드게임 <span class="count" data-count="board">5</span></button>
+        <p class="result-count" id="result-count" role="status" aria-live="polite">총 10개의 게임</p>
+      </nav>
+      <div id="shelves"></div>
+      <noscript><p class="noscript">게임 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+    <p class="bottom-note"><span aria-hidden="true">✦</span>작은 도전이 모여 큰 즐거움이 돼요. 오늘도 신나게 한 판!<span aria-hidden="true">✦</span></p>
+  </main>
+  <footer class="wrap"><p class="footer-message"><span aria-hidden="true">♥</span>선생님이 만들고, 우리 반이 함께 즐겨요.</p><p class="footer-credit">PLAY · LEARN · TOGETHER</p></footer>
+  <dialog id="game-picker" aria-labelledby="pick-title" aria-describedby="pick-description">
+    <button class="dialog-close" id="close-picker" type="button" aria-label="게임 뽑기 닫기">×</button>
+    <p class="dialog-label">YOUR NEXT GAME!</p>
+    <div class="dialog-icon" id="pick-icon" aria-hidden="true">🎲</div>
+    <h2 id="pick-title">오늘의 게임</h2>
+    <p class="dialog-description" id="pick-description"></p>
+    <div class="dialog-actions"><button class="button button-secondary" id="pick-again" type="button">다시 뽑기</button><a class="button button-primary" id="pick-link" href="#games">게임 시작</a></div>
+  </dialog>
+  <script>
+    // 게임 추가: [이름, 주소, 썸네일]을 해당 선반에 넣어요.
+    const SHELVES = [
+      ["edu", "교육용 게임", [
+        ["음식 이상형 월드컵", "https://iooi303648-bot.github.io/-/", "thumbs/food-worldcup.svg"],
+        ["핼러윈 탐험대", "https://iooi303648-bot.github.io/halloween/", "thumbs/halloween.jpg"],
+        ["비례배분 버거 연구소", "https://iooi303648-bot.github.io/ratio-burger-lab/", "thumbs/ratio-burger.jpg"],
+        ["나소수의 모험", "https://iooi303648-bot.github.io/sosu/", "thumbs/sosu.jpg"],
+        ["치킨회사 경영 게임", "https://company-choice-classroom-20261202.helloowwww.chatgpt.site/", "thumbs/chicken-company.jpg"],
+      ]],
+      ["board", "보드게임", [
+        ["두루미큐브", "https://iooi303648-bot.github.io/number-tiles/", "thumbs/number-tiles.jpg"],
+        ["숫자 추리 게임", "https://iooi303648-bot.github.io/-/hidden-number/", "thumbs/hidden-number.jpg"],
+        ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
+        ["블루마블", "https://blue-marble-world-271202.helloowwww.chatgpt.site/", "thumbs/blue-marble.jpg"],
+        ["마지막 한 장", "https://iooi303648-bot.github.io/-/last-card/", "thumbs/last-card.jpg"],
+      ]],
+    ];
+    const DETAILS = {
+      "음식 이상형 월드컵":["🍔","#ffcd86","좋아하는 음식, 하나만 고른다면?"],
+      "핼러윈 탐험대":["🎃","#d1a5ff","두근두근, 핼러윈 속으로 출발!"],
+      "비례배분 버거 연구소":["🍟","#a6f3d7","맛있는 버거에 수학 한 스푼!"],
+      "나소수의 모험":["🌱","#c2e78b","소수와 함께 떠나는 수학 모험."],
+      "치킨회사 경영 게임":["🐥","#ffdc82","오늘은 내가 치킨회사 사장님!"],
+      "두루미큐브":["🧩","#a6f3d7","숫자 타일로 펼치는 두뇌 대결."],
+      "숫자 추리 게임":["🔎","#adccff","숨겨진 숫자를 찾아낼 수 있을까?"],
+      "해적게임":["🏴‍☠️","#ffb0d4","닻을 올려라! 해적들의 한 판."],
+      "블루마블":["🌏","#9ce1f3","주사위를 굴리고 세계 여행 출발!"],
+      "마지막 한 장":["🃏","#ffb89c","마지막 한 장까지, 긴장을 놓지 마!"],
+    };
+    const shelves = document.getElementById("shelves");
+    const allGames = SHELVES.flatMap(([, , games]) => games);
+    const filters = [...document.querySelectorAll("[data-filter]")];
+    let activeFilter = "all";
+    let lastPick = null;
+    for (const [kind,title,games] of SHELVES) {
+      const shelf = document.createElement("section");
+      shelf.className = `shelf ${kind}`;
+      shelf.dataset.kind = kind;
+      shelf.setAttribute("aria-labelledby",`${kind}-title`);
+      const heading = document.createElement("div");
+      heading.className = "shelf-heading";
+      const label = document.createElement("h3");
+      label.className = "shelf-title";
+      label.id = `${kind}-title`;
+      label.textContent = title;
+      const subtitle = document.createElement("span");
+      subtitle.className = "shelf-subtitle";
+      subtitle.textContent = kind === "edu" ? "놀다 보면, 배움도 쑥쑥" : "함께라서 더 재미있어";
+      const line = document.createElement("span");
+      line.className = "shelf-line";
+      line.setAttribute("aria-hidden","true");
+      heading.append(label,subtitle,line);
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      for (const [name,url,image] of games) {
+        const [icon,color,description] = DETAILS[name] || ["🎮","#bf9bff","새로운 즐거움이 기다리고 있어요!"];
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = url;
+        card.setAttribute("aria-label",`${name} 게임 시작`);
+        card.style.setProperty("--accent",color);
+        const art = document.createElement("div");
+        art.className = "card-art";
+        const shot = document.createElement("img");
+        shot.src = image;
+        shot.alt = "";
+        shot.width = 480;
+        shot.height = 300;
+        shot.loading = "lazy";
+        shot.decoding = "async";
+        shot.addEventListener("error",() => art.classList.add("image-missing"));
+        const fallback = document.createElement("span");
+        fallback.className = "fallback-icon";
+        fallback.textContent = icon;
+        fallback.setAttribute("aria-hidden","true");
+        const sticker = document.createElement("span");
+        sticker.className = "game-sticker";
+        sticker.textContent = icon;
+        sticker.setAttribute("aria-hidden","true");
+        art.append(shot,fallback,sticker);
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const nameElement = document.createElement("h4");
+        nameElement.className = "game-name";
+        nameElement.textContent = name;
+        const desc = document.createElement("p");
+        desc.className = "card-description";
+        desc.textContent = description;
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+        const category = document.createElement("span");
+        category.className = "game-kind";
+        category.textContent = kind === "edu" ? "교육용 게임" : "보드게임";
+        const play = document.createElement("span");
+        play.className = "play";
+        play.setAttribute("aria-hidden","true");
+        play.innerHTML = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9L10 6Z"/></svg> PLAY';
+        bottom.append(category,play);
+        body.append(nameElement,desc,bottom);
+        card.append(art,body);
+        grid.append(card);
       }
-      .A .page > .top, .A .page > .shelves { display: none; }
-      .A .title { font-family: "Do Hyeon", sans-serif; font-size: 30px; letter-spacing: 3px; color: #f3d77a; }
-      .A .sub { font-size: 15px; color: #8f97a8; }
-      .A .shelf-name { font-family: "Do Hyeon", sans-serif; font-size: 18px; letter-spacing: 2px; color: #8fb8d8; }
-      .A .shelf.board .shelf-name { color: #e39b82; }
-      .A .card { border-radius: 12px; background: #262d3c; padding: 6px; box-shadow: 0 4px 0 #11151d; }
-      .A .shot { border-radius: 8px; }
-      .A .name { font-family: "Do Hyeon", sans-serif; font-size: 19px; padding: 7px 4px 2px; text-align: center; }
-      .A .card:hover { background: #313a4d; }
-      .A .card:active { transform: translateY(3px); box-shadow: 0 1px 0 #11151d; }
-
-      /* ---------- B: 게임 상자 선반 (나무 + 상자) ---------- */
-      .B { background: #2a2019; color: #f6efe2; }
-      .B .title { font-family: "Jua", sans-serif; font-size: 32px; }
-      .B .sub { color: #c9b9a2; font-size: 15px; }
-      .B .shelf { position: relative; padding-bottom: 16px; }
-      .B .shelf::after { /* 선반 판 */
-        content: ""; position: absolute; left: -10px; right: -10px; bottom: 0; height: 16px; border-radius: 4px;
-        background: repeating-linear-gradient(90deg, #8a6440 0 3px, #91694a 3px 11px, #86603d 11px 17px);
-        box-shadow: 0 6px 0 #3e2c1d, 0 10px 14px #0007;
-      }
-      .B .shelf-name { font-family: "Jua", sans-serif; font-size: 18px; color: #e8d6b8; }
-      .B .card { background: #f6efe2; color: #2a2019; border-radius: 14px 14px 6px 6px; overflow: hidden; box-shadow: inset 0 -4px 0 #ddd0b8, 3px 0 0 #00000022; }
-      .B .name { font-family: "Jua", sans-serif; font-size: 18px; padding: 7px 10px 9px; text-align: center; }
-      .B .card:hover { transform: translateY(-4px); }
-      .B .card:active { transform: translateY(2px); }
-
-      /* ---------- C: 큰 사진 카드 (깔끔한 종이) ---------- */
-      .C { background: #ece6d8; color: #23262b; }
-      .C .title { font-family: "Jua", sans-serif; font-size: 32px; }
-      .C .sub { color: #6c6a62; font-size: 15px; }
-      .C .shelf-name { font-family: "Jua", sans-serif; font-size: 18px; display: inline-flex; align-self: flex-start; padding: 3px 14px; border-radius: 999px; background: #23262b; color: #ece6d8; }
-      .C .card { background: #fffdf7; border-radius: 18px; padding: 8px; border: 2px solid #23262b; box-shadow: 4px 5px 0 #23262b; }
-      .C .shot { border-radius: 11px; border: 2px solid #23262b; }
-      .C .name { font-family: "Jua", sans-serif; font-size: 19px; padding: 8px 4px 2px; text-align: center; }
-      .C .card:hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 #23262b; }
-      .C .card:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 #23262b; }
-
-      @media (max-width: 820px) {
-        .page, .A .frame { height: auto; min-height: 100dvh; padding: 14px; }
-        .shelves { display: flex; flex-direction: column; gap: 22px; }
-        .grid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-        .shot { flex: none; aspect-ratio: 16 / 10; }
-        .title { font-size: 26px !important; }
-        .name { font-size: 16px !important; }
-      }
-    </style>
-  </head>
-  <body class="A">
-    <main class="page" id="page">
-      <div class="top"><h1 class="title">우리 반 오락실</h1></div>
-      <div class="shelves" id="shelves"></div>
-    </main>
-    <script>
-      // 칸 → [이름, 주소, 썸네일]
-      const SHELVES = [
-        ["edu", "교육용 게임", [
-          ["음식 이상형 월드컵", "https://iooi303648-bot.github.io/-/", "thumbs/food-worldcup.svg"],
-          ["핼러윈 탐험대", "https://iooi303648-bot.github.io/halloween/", "thumbs/halloween.jpg"],
-          ["비례배분 버거 연구소", "https://iooi303648-bot.github.io/ratio-burger-lab/", "thumbs/ratio-burger.jpg"],
-          ["나소수의 모험", "https://iooi303648-bot.github.io/sosu/", "thumbs/sosu.jpg"],
-          ["치킨회사 경영 게임", "https://company-choice-classroom-20261202.helloowwww.chatgpt.site/", "thumbs/chicken-company.jpg"],
-        ]],
-        ["board", "보드게임", [
-          ["두루미큐브", "https://iooi303648-bot.github.io/number-tiles/", "thumbs/number-tiles.jpg"],
-          ["숫자 추리 게임", "https://iooi303648-bot.github.io/-/hidden-number/", "thumbs/hidden-number.jpg"],
-          ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
-          ["블루마블", "https://blue-marble-world-271202.helloowwww.chatgpt.site/", "thumbs/blue-marble.jpg"],
-          ["마지막 한 장", "https://iooi303648-bot.github.io/-/last-card/", "thumbs/last-card.jpg"],
-        ]],
-      ];
-      const theme = new URLSearchParams(location.search).get("t");
-      if (theme) document.body.className = theme;
-      const page = document.getElementById("page");
-      // A안은 화면 전체를 오락기 화면 하나로 감싸요
-      let host = page;
-      if (document.body.className === "A") {
-        host = document.createElement("div");
-        host.className = "frame";
-        page.append(host);
-        const top = page.querySelector(".top").cloneNode(true);
-        top.append(Object.assign(document.createElement("span"), { className: "sub", textContent: "하고 싶은 게임을 눌러요" }));
-        host.append(top);
-        const sh = document.createElement("div");
-        sh.className = "shelves";
-        sh.style.display = "grid";
-        host.append(sh);
-      } else {
-        page.querySelector(".top").append(Object.assign(document.createElement("span"), { className: "sub", textContent: "하고 싶은 게임을 눌러요" }));
-      }
-      const shelves = host.querySelector(".shelves");
-      for (const [kind, title, games] of SHELVES) {
-        const shelf = document.createElement("section");
-        shelf.className = `shelf ${kind}`;
-        shelf.setAttribute("aria-label", title);
-        const label = document.createElement("h2");
-        label.className = "shelf-name";
-        label.textContent = title;
-        const grid = document.createElement("nav");
-        grid.className = "grid";
-        for (const [name, url, img] of games) {
-          const a = document.createElement("a");
-          a.className = "card";
-          a.href = url;
-          const shot = document.createElement("div");
-          shot.className = "shot";
-          shot.style.backgroundImage = `url("${img}")`;
-          shot.setAttribute("role", "img");
-          shot.setAttribute("aria-label", `${name} 첫 화면`);
-          const n = document.createElement("div");
-          n.className = "name";
-          n.textContent = name;
-          a.append(shot, n);
-          grid.append(a);
-        }
-        shelf.append(label, grid);
-        shelves.append(shelf);
-      }
-    </script>
-  </body>
+      shelf.append(heading,grid);
+      shelves.append(shelf);
+      document.querySelector(`[data-count="${kind}"]`).textContent = games.length;
+    }
+    document.querySelector('[data-count="all"]').textContent = allGames.length;
+    document.getElementById("total-games").textContent = allGames.length;
+    document.getElementById("result-count").textContent = `총 ${allGames.length}개의 게임`;
+    filters.forEach(button => button.addEventListener("click",() => {
+      activeFilter = button.dataset.filter;
+      filters.forEach(filter => filter.setAttribute("aria-pressed",String(filter === button)));
+      shelves.querySelectorAll(".shelf").forEach(shelf => { shelf.hidden = activeFilter !== "all" && shelf.dataset.kind !== activeFilter; });
+      const count = activeFilter === "all" ? allGames.length : SHELVES.find(([kind]) => kind === activeFilter)[2].length;
+      const title = activeFilter === "all" ? "총" : activeFilter === "edu" ? "교육용" : "보드게임";
+      document.getElementById("result-count").textContent = `${title} ${count}개의 게임`;
+    }));
+    const picker = document.getElementById("game-picker");
+    function pickGame() {
+      const pool = activeFilter === "all" ? allGames : SHELVES.find(([kind]) => kind === activeFilter)[2];
+      const choices = pool.length > 1 ? pool.filter(game => game !== lastPick) : pool;
+      const game = choices[Math.floor(Math.random() * choices.length)];
+      lastPick = game;
+      const [name,url] = game;
+      const [icon,,description] = DETAILS[name] || ["🎮","#bf9bff","새로운 즐거움이 기다리고 있어요!"];
+      document.getElementById("pick-icon").textContent = icon;
+      document.getElementById("pick-title").textContent = name;
+      document.getElementById("pick-description").textContent = description;
+      const link = document.getElementById("pick-link");
+      link.href = url;
+      link.setAttribute("aria-label",`${name} 게임 시작`);
+    }
+    document.getElementById("random-game").addEventListener("click",() => { pickGame(); picker.showModal(); });
+    document.getElementById("pick-again").addEventListener("click",pickGame);
+    document.getElementById("close-picker").addEventListener("click",() => picker.close());
+    picker.addEventListener("click",event => {
+      if (event.target !== picker) return;
+      const bounds = picker.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) picker.close();
+    });
+  </script>
+</body>
 </html>
