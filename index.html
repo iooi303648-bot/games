@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#151020" />
-  <meta name="description" content="함께 즐기는 우리 반 오락실. 선생님이 만든 보드게임을 만나 보세요." />
+  <meta name="description" content="함께 즐기는 우리 반 오락실. 선생님이 만든 게임을 만나 보세요." />
   <title>우리 반 오락실 · 오늘도 즐거운 한 판!</title>
   <link rel="icon" href="assets/joystick.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -205,7 +205,7 @@
       <div class="hero-copy">
         <p class="eyebrow">WELCOME, PLAYER!</p>
         <h1 id="welcome-title">오늘은 어떤<br /><span class="highlight">게임을 해볼까?</span></h1>
-        <p class="hero-description">함께 노는 즐거움을 한곳에 모았어요.<br />선생님이 만든 <strong><span id="total-games">6</span>개의 게임</strong>이 기다리고 있어요!</p>
+        <p class="hero-description">함께 노는 즐거움을 한곳에 모았어요.<br />선생님이 만든 <strong><span id="total-games">7</span>개의 게임</strong>이 기다리고 있어요!</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 5h10l4 13a2 2 0 0 1-3 2l-4-3h-4l-4 3a2 2 0 0 1-3-2L7 5Z"/><path d="M8 8v6m-3-3h6m5-1h.01m2 3h.01" stroke-linecap="round"/></svg>게임 둘러보기</a>
           <button class="button button-secondary" type="button" id="random-game"><span aria-hidden="true">🎲</span>뭐 할까? 게임 뽑기</button>
@@ -223,9 +223,9 @@
         <p class="lobby-hint">카드를 누르면 게임 시작!</p>
       </div>
       <nav class="filters" aria-label="게임 종류 선택">
-        <button class="filter" type="button" data-filter="board" aria-pressed="true">보드게임 <span class="count" data-count="board">6</span></button>
+        <button class="filter" type="button" data-filter="board" aria-pressed="true">전체 게임 <span class="count" data-count="board">7</span></button>
         <button class="filter" type="button" data-filter="teacher" aria-pressed="false"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a1 1 0 0 1 1-1h1Zm3 0h6V8a3 3 0 0 0-6 0v2Z"/></svg>선생님</button>
-        <p class="result-count" id="result-count" role="status" aria-live="polite">총 6개의 게임</p>
+        <p class="result-count" id="result-count" role="status" aria-live="polite">총 7개의 게임</p>
       </nav>
       <div id="shelves"></div>
       <div id="teacher" hidden>
@@ -257,7 +257,8 @@
   <script>
     // 게임 추가: [이름, 주소, 썸네일]을 해당 선반에 넣어요. 선생님 탭은 tools/teacher.mjs 로 넣어요.
     const SHELVES = [
-      ["board", "보드게임", [
+      ["board", "전체 게임", [
+        ["색숨", "./colorhide/", "thumbs/colorhide.jpg"],
         ["두루미큐브", "https://iooi303648-bot.github.io/number-tiles/", "thumbs/number-tiles.jpg"],
         ["레오나르도 다빈치코드", "https://iooi303648-bot.github.io/-/hidden-number/", "thumbs/hidden-number.jpg"],
         ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
@@ -267,6 +268,7 @@
       ]],
     ];
     const DETAILS = {
+      "색숨":["🫥","#a6f3d7","몸에 색을 입혀 숨는 3D 숨바꼭질 · 2~10명"],
       "두루미큐브":["🧩","#a6f3d7","숫자 타일로 펼치는 두뇌 대결."],
       "레오나르도 다빈치코드":["🔎","#adccff","숨겨진 숫자를 찾아낼 수 있을까?"],
       "해적게임":["🏴‍☠️","#ffb0d4","닻을 올려라! 해적들의 한 판."],
