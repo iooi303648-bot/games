@@ -178,7 +178,7 @@
       <div class="hero-copy">
         <p class="eyebrow">WELCOME, PLAYER!</p>
         <h1 id="welcome-title">오늘은 어떤<br /><span class="highlight">게임을 해볼까?</span></h1>
-        <p class="hero-description">배우는 재미도, 함께 노는 즐거움도 한곳에.<br />선생님이 만든 <strong><span id="total-games">10</span>개의 게임</strong>이 기다리고 있어요!</p>
+        <p class="hero-description">배우는 재미도, 함께 노는 즐거움도 한곳에.<br />선생님이 만든 <strong><span id="total-games">12</span>개의 게임</strong>이 기다리고 있어요!</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 5h10l4 13a2 2 0 0 1-3 2l-4-3h-4l-4 3a2 2 0 0 1-3-2L7 5Z"/><path d="M8 8v6m-3-3h6m5-1h.01m2 3h.01" stroke-linecap="round"/></svg>게임 둘러보기</a>
           <button class="button button-secondary" type="button" id="random-game"><span aria-hidden="true">🎲</span>뭐 할까? 게임 뽑기</button>
@@ -196,10 +196,10 @@
         <p class="lobby-hint">카드를 누르면 게임 시작!</p>
       </div>
       <nav class="filters" aria-label="게임 종류 선택">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true" aria-controls="shelves">전체 게임 <span class="count" data-count="all">10</span></button>
+        <button class="filter" type="button" data-filter="all" aria-pressed="true" aria-controls="shelves">전체 게임 <span class="count" data-count="all">12</span></button>
         <button class="filter" type="button" data-filter="edu" aria-pressed="false" aria-controls="shelves">교육용 <span class="count" data-count="edu">5</span></button>
-        <button class="filter" type="button" data-filter="board" aria-pressed="false" aria-controls="shelves">보드게임 <span class="count" data-count="board">5</span></button>
-        <p class="result-count" id="result-count" role="status" aria-live="polite">총 10개의 게임</p>
+        <button class="filter" type="button" data-filter="board" aria-pressed="false" aria-controls="shelves">보드게임 <span class="count" data-count="board">7</span></button>
+        <p class="result-count" id="result-count" role="status" aria-live="polite">총 12개의 게임</p>
       </nav>
       <div id="shelves"></div>
       <noscript><p class="noscript">게임 목록을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
@@ -231,6 +231,8 @@
         ["해적게임", "https://sites.google.com/dongiljungang.es.kr/pirates/full-page-embed", "thumbs/pirates.svg"],
         ["블루마블", "https://iooi303648-bot.github.io/-/world-tour/", "thumbs/blue-marble.jpg"],
         ["마지막 한 장", "https://iooi303648-bot.github.io/-/last-card/", "thumbs/last-card.jpg"],
+        ["쓱쓱 그림퀴즈", "https://iooi303648-bot.github.io/-/draw-quiz/", "thumbs/draw-quiz.jpg"],
+        ["물감 숨바꼭질", "https://iooi303648-bot.github.io/-/paint-hide/", "thumbs/paint-hide.jpg"],
       ]],
     ];
     const DETAILS = {
@@ -244,6 +246,8 @@
       "해적게임":["🏴‍☠️","#ffb0d4","닻을 올려라! 해적들의 한 판."],
       "블루마블":["🌏","#9ce1f3","주사위를 굴리고 세계 여행 출발!"],
       "마지막 한 장":["🃏","#ffb89c","마지막 한 장까지, 긴장을 놓지 마!"],
+      "쓱쓱 그림퀴즈":["🎨","#ff9dbd","친구가 그린 그림, 무엇일까?"],
+      "물감 숨바꼭질":["🙈","#c2e78b","무늬를 입고 학교 곳곳에 숨어라!"],
     };
     const shelves = document.getElementById("shelves");
     const allGames = SHELVES.flatMap(([, , games]) => games);
