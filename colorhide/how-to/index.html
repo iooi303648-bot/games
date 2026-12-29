@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>색숨 · 술래 체험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102e26;color:#fff9df;font:17px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:4vh 4vw}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(22px,4vw,34px);margin:0}a,button{font:inherit;font-weight:bold;border:none;border-radius:14px;padding:9px 15px;background:#ffcf6b;color:#143629;text-decoration:none;cursor:pointer}figure{margin:18px 0;position:relative}img{width:100%;display:block;border-radius:18px}#hit{position:absolute;top:49%;left:64%;transform:translate(-50%,-50%);width:6%;aspect-ratio:1;min-width:32px;padding:0;background:transparent;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 4px #e56023,0 2px 12px #0008}small{color:#b4d9c6}p{word-break:keep-all}
+</style><main><header><h1>색숨 · 술래 체험</h1><a href="../">게임 시작</a></header>
+<p id="note" aria-live="polite">가운데 서 있는 캐릭터가 나예요. 오른쪽 러그에 웅크린 사람을 눌러 보세요.</p>
+<figure><img id="scene" src="hunt.png" alt="술래의 3인칭 시점에서 본 작업실"><button id="hit" aria-label="러그 위에 숨은 사람 잡기"></button></figure>
+<button id="again" hidden>다시 해보기</button>
+<p><small>실제 테스트 화면으로 만든 클릭 예시입니다. 게임에서는 원 표시가 없어요. WASD로 다가가서 장애물에 가리지 않은 몸을 클릭하세요. 모든 술래의 발견 수가 합산됩니다.</small></p></main>
+<script>
+const note=document.querySelector('#note'),scene=document.querySelector('#scene'),hit=document.querySelector('#hit'),again=document.querySelector('#again');
+hit.onclick=()=>{scene.src='caught.png';scene.alt='발견 1/1, 술래 승리';hit.hidden=true;again.hidden=false;note.textContent='발견 1/1 · 마지막 한 명을 잡아서 술래 팀이 이겼어요!';again.focus({preventScroll:true})};
+again.onclick=()=>location.reload()
+</script></html>
